@@ -8,7 +8,10 @@ test('nested', async({request})=>{
 
     for (const user of users){
 
-        expect(user).toMatchObject({
+        //.toMatchObject
+        //.toEqual
+
+        expect(user).toEqual({
             id: expect.any(Number),
             name: expect.any(String),
             username: expect.any(String),
