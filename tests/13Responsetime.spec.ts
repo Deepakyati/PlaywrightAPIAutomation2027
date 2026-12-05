@@ -10,4 +10,6 @@ test('Response time', async({request})=>{
     const endtime = Date.now();
 
     console.log(endtime);
+
+    const responsetime = 
 })
