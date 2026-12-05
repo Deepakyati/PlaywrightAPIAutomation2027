@@ -11,5 +11,6 @@ test('Response time', async({request})=>{
 
     console.log(endtime);
 
-    const responsetime = 
+    const responsetime = endtime-starttime;
+    console.log(responsetime);
 })
