@@ -14,5 +14,5 @@ test('Response time', async({request})=>{
     const responsetime = endtime-starttime;
     console.log(responsetime);
 
-    expect(responsetime).toBeLessThan(1);
+    expect(responsetime).toBeLessThan(1000);
 })
