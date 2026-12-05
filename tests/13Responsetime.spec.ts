@@ -7,5 +7,7 @@ test('Response time', async({request})=>{
 
     await request.get('https://jobs.postmanatwork.com/jobs');
 
-    Date.now();
+    const endtime = Date.now();
+
+    console.log(endtime);
 })
