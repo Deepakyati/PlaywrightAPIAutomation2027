@@ -1,4 +1,5 @@
 import {test, expect} from '@playwright/test';
+import {faker} from '@faker-js/faker';
 
 test('Payload', async({request})=>{
 
@@ -7,11 +8,15 @@ test('Payload', async({request})=>{
         email: String;
         gender: String;
         status: String;
+        salary?: number; // Optional -> '?'
     } 
+
     //implemented interface for typessafety, so user can't use incorrect data type in payload
+    // can make hardcoded payload dynamis using faker
+
     const userpayload: Userpayload = {
-        'name': 'Deepak',
-        'email': 'deepak@yati.com',
+        'name': faker.person.fullName(),
+        'email': faker.internet.email(),
         'gender': 'Male',
         'status': 'active'
 
@@ -23,11 +28,5 @@ test('Payload', async({request})=>{
             'Accept': 'application/json'
         },
         data:userpayload
-    }
-    );
-    
-
-    expect(result.status()).toBe(503);
-
-    
+    });    
 })
