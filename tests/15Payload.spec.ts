@@ -14,13 +14,15 @@ test('Payload', async({request})=>{
     //implemented interface for typessafety, so user can't use incorrect data type in payload
     // can make hardcoded payload dynamis using faker
 
-    const userpayload: Userpayload = {
-        'name': faker.person.fullName(),
-        'email': faker.internet.email(),
-        'gender': 'Male',
-        'status': 'active'
-
+    function createUserpayload(): Userpayload{
+        return{
+            'name': faker.person.fullName(),
+            'email': faker.internet.email(),
+            'gender': 'Male',
+            'status': 'active'
+        }
     }
+    const userpayload: Userpayload = createUserpayload();
 
     const result = await request.post('https://www.gorest.co.in/public/v2/users',{
         headers:{
