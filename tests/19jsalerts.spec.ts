@@ -15,12 +15,16 @@ test('javascript alerts', async({page})=>{
 
     page.on('dialog', async dialog => {
 
-        await dialog.dismiss();
+        console.log(await dialog.message());
+        await dialog.accept('Hi Deepak');
     })
 
     //await page.getByRole('button',{'name': 'Click for JS Alert'}).click();
 
-    await page.getByRole('button',{'name': 'Click for JS Confirm'}).click();
+    //await page.getByRole('button',{'name': 'Click for JS Confirm'}).click();
+
+    await page.getByRole('button',{'name': 'Click for JS Prompt'}).click();
+
     await page.waitForTimeout(5000);
 
 })
